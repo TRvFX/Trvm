@@ -1,0 +1,30 @@
+
+name: GitHub Actions Test
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: Run Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Print test message
+        run: echo "GitHub Actions is working!"
+
+      - name: Run basic test
+        run: |
+          echo "Running tests..."
+          test 1 -eq 1
+          echo "All tests passed!"
+          
